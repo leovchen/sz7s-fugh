@@ -497,7 +497,7 @@ function cardHTML(q, opt){
     var hasImg=m.imgs&&m.imgs.length;
     var hasTbl=m.tables&&m.tables.length;
     if(!hasText && !hasImg && !hasTbl) return;
-    h+='<div class="mat"><span class="mtag">材料'+matsNum(i)+'</span>';
+    h+='<div class="mat">';
     if(hasText) h+='<div class="mtext">'+splitSrc(m.text)+'</div>';
     if(hasImg){
       h+='<div class="mimgs">'+m.imgs.map(function(u){
@@ -732,7 +732,9 @@ function ansHTML(q){
     if(h){
       var anyAns = subs.some(function(x){ return (x.ans||'').trim(); });
       if(!anyAns && ans){
-        h+='<div class="qans" style="margin-top:10px"><div class="qn">整组参考答案</div><div class="qt">'+esc(ans)+'</div></div>';
+        /* 无逐问答案时，整组参考答案放到逐问解析之前（答案在上、解析在下） */
+        var lead='<div class="qans" style="margin-bottom:10px"><div class="qn">整组参考答案</div><div class="qt">'+esc(ans)+'</div></div>';
+        h=lead+h;
       }
       return h;
     }
