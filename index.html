@@ -654,6 +654,13 @@ footer b{color:var(--ink2)}
 .passage-table td,.passage-table th{border:1px solid var(--line2);padding:9px 12px;
   line-height:1.7;vertical-align:top;word-break:break-word}
 .passage-table td img{max-width:100%;max-height:280px;width:auto;height:auto;display:block;margin:6px auto;border-radius:4px}
+/* 材料题表格实际使用 qtbl 类，补齐边框与表头样式，避免表格无线 */
+.qtbl{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;background:#fff;
+  font-family:var(--sans)}
+.qtbl td,.qtbl th{border:1px solid var(--line2);padding:9px 12px;
+  line-height:1.7;vertical-align:top;word-break:break-word}
+.qtbl tr:first-child td{background:#f5f0e3;font-weight:600}
+.qtbl td img{max-width:100%;max-height:280px;width:auto;height:auto;display:block;margin:6px auto;border-radius:4px}
 .tblwrap{overflow-x:auto;margin:12px 0}
 
 /* 设问区 */
@@ -972,6 +979,13 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 .passage-table td,.passage-table th{border:1px solid var(--line2);padding:9px 12px;
   line-height:1.7;vertical-align:top;word-break:break-word}
 .passage-table td img{max-width:100%;max-height:280px;width:auto;height:auto;display:block;margin:6px auto;border-radius:4px}
+/* 材料题表格实际使用 qtbl 类，补齐边框与表头样式，避免表格无线 */
+.qtbl{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;background:#fff;
+  font-family:var(--sans)}
+.qtbl td,.qtbl th{border:1px solid var(--line2);padding:9px 12px;
+  line-height:1.7;vertical-align:top;word-break:break-word}
+.qtbl tr:first-child td{background:#f5f0e3;font-weight:600}
+.qtbl td img{max-width:100%;max-height:280px;width:auto;height:auto;display:block;margin:6px auto;border-radius:4px}
 .tblwrap{overflow-x:auto;margin:12px 0}
 
 /* 设问区 */
@@ -1576,21 +1590,21 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
       <button class="mode" onclick="openSchoolList()">
         <span class="ser">05</span><span class="idx">名校加持</span>
         <h3>名校真题</h3>
-        <p>只看深圳名校校卷：实验、深中、高级、宝中、百合外国语……</p>
-        <div class="mt"><i id="m5n">0 所</i><i>含区统考</i></div>
+        <p>深圳各区统考卷的名校真题，按学校筛选精练。</p>
+        <div class="mt"><i id="m5n">0 组</i><i>名校卷</i></div>
         <span class="go">开始练习 →</span>
       </button>
       <button class="mode" onclick="openCityList()">
         <span class="ser">06</span><span class="idx">横向参照</span>
-        <h3>外地真题</h3>
-        <p>东莞、广州、汕头、茂名、惠州等 12 个地市的七上卷，对照深圳卷的问法差异。</p>
+        <h3>深圳统考</h3>
+        <p>本站全部题目均来自深圳各区期末真题，聚焦本地考情。</p>
         <div class="mt"><i id="m8n">0 市</i><i id="m8q">0 组</i></div>
         <span class="go">开始练习 →</span>
       </button>
       <button class="mode" onclick="startSeq()">
         <span class="ser">07</span><span class="idx">系统复习</span>
         <h3>全库顺序刷题</h3>
-        <p>按第 1 课 → 第 20 课，单元 → 课时 → 考点一路刷到底。</p>
+        <p>按第 1 节 → 第 22 节，单元 → 节次 → 考点一路刷到底。</p>
         <div class="mt"><i id="m6n">0 组</i><i>可中断续做</i></div>
         <span class="go">开始练习 →</span>
       </button>
@@ -1621,7 +1635,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   <!-- 03 按单元逐课过关 -->
   <div class="sec">
     <div class="sh"><span class="sn">03</span><h2>按单元逐课过关</h2><span class="rt" onclick="go('points')">全部课时 →</span></div>
-    <p class="ssub">点单元展开课时，每个课时下列出该课考点，点考点直接练。</p>
+    <p class="ssub">点单元展开节次，每个节次下列出该节考点，点考点直接练。</p>
     <div id="unitList"></div>
   </div>
 
@@ -1640,7 +1654,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   </div>
 
   <footer>
-    <b>数据来源</b>：用户本地真题集（2020—2027 学年）。含深圳各区统考与名校校卷的七上卷非选择题共 107 套；另收广东省内 12 个地市对照卷，合计 248 组材料题、899 个小问。<br>
+    <b>数据来源</b>：用户本地真题集（2018—2026 学年）。收录深圳各区期末卷的非选择题，共 33 套卷、89 组材料题、332 个小问，按人教版（2024）《生物学》七年级上册 22 节重新归课。<br>
     <b>说明</b>：材料、设问、参考答案与解析均取自原卷解析版，未改写；原卷未附答案的如实标注。<br>
     <b>使用</b>：练习进度、自评与待复习标记保存在本机浏览器，离线可用；清除浏览器数据会重置。
   </footer>
@@ -1650,8 +1664,8 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 <div class="page" id="page-points">
   <button class="back" onclick="goBack()">返回上一层</button>
   <div class="sec" style="margin-top:4px">
-    <div class="sh"><span class="sn">01</span><h2>按课时练习</h2><span class="rt" id="ptTotal"></span></div>
-    <p class="ssub">全册 20 课按单元分组，展开后可见课时与考点题量。</p>
+    <div class="sh"><span class="sn">01</span><h2>按节次练习</h2><span class="rt" id="ptTotal"></span></div>
+    <p class="ssub">全册 22 节按单元分组，展开后可见节次与考点题量。</p>
     <div class="filters" id="unitFilter"></div>
     <div id="pointList"></div>
   </div>
@@ -1717,7 +1731,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
   <div class="sec" style="margin-top:4px">
     <div class="sh"><span class="sn">01</span><h2>搜题</h2><span class="rt">题干 / 材料 / 考点 / 学校 / QID</span></div>
     <div class="srchbar">
-      <input id="searchInput" type="search" placeholder="输入关键词，如：商鞅变法、都江堰、甲骨文，或 QID 如 M0074" onkeydown="if(event.key==='Enter')doSearch()">
+      <input id="searchInput" type="search" placeholder="输入关键词，如：草履虫、细胞膜、实验探究，或题号如 M0074" onkeydown="if(event.key==='Enter')doSearch()">
       <button class="btn pri sm" onclick="doSearch()">搜索</button>
     </div>
     <div id="searchResult"></div>
@@ -1883,7 +1897,7 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 <!-- 索引 22KB gz：与 app.js 并行下载，首页渲染不依赖它，
      但用户点列表/练习时通常已就绪，省掉一次往返 -->
 <script defer src="data/mindex.js"></script>
-<script src="app.js?v=20261211e"></script>
+<script src="app.js?v=20261211f"></script>
 
 <!-- 题库载入遮罩 -->
 <div class="loading" id="loading">

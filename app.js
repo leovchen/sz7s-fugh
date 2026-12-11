@@ -393,7 +393,7 @@ function renderHome(){
 
   var mark=loadStore().marks||{};
   function set(id,v){ var e=$(id); if(e) e.textContent=v; }
-  set('m1l', g.lessons+' 课');
+  set('m1l', g.lessons+' 节');
   set('m1p', g.points+' 考点');
   set('m2n', g.groups+' 组');
   set('m3q', g.hotGroups+' 组');
