@@ -712,6 +712,32 @@ function ansHTML(q){
   var ans=String(q.ans||'').trim(), exp=String(q.exp||'').trim();
   var aParts=splitBySub(ans), eParts=splitBySub(exp), subs=q.subs||[], h='';
 
+  /* 优先：若逐问自带答案/解析（subs[i].ans 或 .exp），直接按问渲染，
+     避免组级答案格式不统一（①②／（1）／无编号）导致整组退化为一段。 */
+  var perSub = subs.filter(function(x){ return (x.ans||'').trim() || (x.exp||'').trim(); });
+  if(perSub.length >= Math.max(2, Math.ceil(subs.length/2))){
+    subs.forEach(function(sp){
+      var a=String(sp.ans||'').trim(), e=String(sp.exp||'').trim();
+      var m=e.match(/^【答案】([\s\S]*?)(?:\u3000|\s{2,}|$)/);
+      if(m){
+        if(!a) a=m[1].trim();
+        e=e.slice(m[0].length).trim();   /* 解析里去掉重复的答案前缀 */
+      }
+      if(!a && !e) return;
+      h+='<div class="qblock">';
+      if(a) h+='<div class="qans"><div class="qn">第 '+sp.no+' 问 答案</div><div class="qt">'+esc(a)+'</div></div>';
+      if(e) h+='<div class="mexp"><span class="eh">第 '+sp.no+' 问 解析</span><div class="eb">'+esc(e)+'</div></div>';
+      h+='</div>';
+    });
+    if(h){
+      var anyAns = subs.some(function(x){ return (x.ans||'').trim(); });
+      if(!anyAns && ans){
+        h+='<div class="qans" style="margin-top:10px"><div class="qn">整组参考答案</div><div class="qt">'+esc(ans)+'</div></div>';
+      }
+      return h;
+    }
+  }
+
   if(aParts.length>1 && subs.length && subs.some(function(s){ return (s.exp||'').trim(); })){
     aParts.forEach(function(p){
       h+='<div class="qblock">'+

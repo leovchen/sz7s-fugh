@@ -1,1 +1,1 @@
-window.MMETA={"total":89,"subs":332,"papers":33,"points":46,"chunks":8,"chunkSize":12,"years":["2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"],"stages":["期末"],"withImg":0,"withTable":20,"local":89,"extGroups":0,"extCities":0};
+window.MMETA={"total":89,"subs":332,"papers":33,"points":48,"chunks":8,"chunkSize":12,"years":["2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"],"stages":["期末"],"withImg":0,"withTable":20,"local":89,"extGroups":0,"extCities":0};
