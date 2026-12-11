@@ -333,12 +333,30 @@ function fixAgg(){
   if(!idx.length) return g;
 
   var stageMap = {}, schoolMap = {}, cityMap = {}, local = 0;
+  /* 从试卷名解析学校/区统考（索引 school 字段可能为空，paper 里才有真实来源） */
+  var DISTRICTS = ['南山区','福田区','罗湖区','宝安区','龙岗区','龙华区','盐田区','坪山区','光明区','大鹏新区'];
+  var SCHOOLRE = /([\u4e00-\u9fa5]{2,12}(?:中学|学校|小学|外国语学校|实验学校|附中|高级中学|教育集团))/;
+  function schoolOf(paper){
+    var p=String(paper||'');
+    var m=p.match(SCHOOLRE);
+    if(m) return m[1].replace(/^深圳市/,'');
+    for(var i=0;i<DISTRICTS.length;i++) if(p.indexOf(DISTRICTS[i])>=0) return DISTRICTS[i]+'统考';
+    return '';
+  }
   idx.forEach(function(r){
     if(r.isLocal) local++;
     if(r.stage)  stageMap[r.stage]   = (stageMap[r.stage]  || 0) + 1;
-    if(r.school) schoolMap[r.school] = (schoolMap[r.school] || 0) + 1;
+    var sch=r.school || schoolOf(r.paper);
+    if(sch) schoolMap[sch] = (schoolMap[sch] || 0) + 1;
     if(r.city)   cityMap[r.city]     = (cityMap[r.city]    || 0) + 1;
   });
+
+  /* 考点数（首页 m1p / 按节次页 ptTotal）：索引 point 去重 */
+  var pSet={};
+  idx.forEach(function(r){ if(r.point) pSet[r.point]=1; });
+  g.points = Object.keys(pSet).length;
+  /* 高频考点渲染读 ranks，聚合源数据字段名是 ranks15 */
+  if(!g.ranks && g.ranks15) g.ranks = g.ranks15;
 
   g.groups    = idx.length;
   g.local     = local;
@@ -442,7 +460,7 @@ function renderUnitList(){
 function renderRanks(){
   fixAgg();
   var box=$('rankList'); if(!box) return;
-  var arr=MG.ranks||[];
+  var arr=MG.ranks||MG.ranks15||[];
   if(!arr.length){ box.innerHTML='<div class="noimg">暂无数据。</div>'; return; }
   var mx=arr[0].count||1;
   box.innerHTML=arr.map(function(x,i){
