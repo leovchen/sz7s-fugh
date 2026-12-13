@@ -24,6 +24,8 @@ var META=window.MMETA||{total:0,subs:0,chunks:0};
 var ML=window.MLESSON||{lessonNames:{},unitNames:{},lessons:{},points:{},units:{},l2u:{}};
 var MG=window.MAGG||{};
 var LS='sz7h_mat', LSS='sz7h_mat_sess', LSR='sz7h_mat_res';
+/* 数据文件统一版本参数：避免 CDN / Service Worker 缓存住旧题库 */
+var V='20261211k';
 
 /* ===================== 2 数据懒加载 =====================
    两级加载，避免一次性下载 1.78MB：
@@ -54,7 +56,7 @@ function loadScript(src,tries){
 }
 function dataFiles(){
   var n=META.chunks||0, a=[];
-  for(var j=0;j<n;j++) a.push('data/mc'+j+'.js');
+  for(var j=0;j<n;j++) a.push('data/mc'+j+'.js?v='+V);
   return a;
 }
 var INDEX=[], INDEX_READY=false, _indexP=null;
@@ -75,7 +77,7 @@ function ensureIndex(){
     return Promise.resolve(INDEX);
   }
   if(_indexP) return _indexP;
-  _indexP=loadScript('data/mindex.js').then(function(){
+  _indexP=loadScript('data/mindex.js?v='+V).then(function(){
     INDEX=window.MINDEX||[];
     INDEX_READY=true;
     enrichIndex();
@@ -133,7 +135,7 @@ function ensureIds(ids){
 function loadChunk(ci){
   if(LOADED[ci]) return Promise.resolve();
   if(_chunkP[ci]) return _chunkP[ci];
-  var f='data/mc'+ci+'.js';
+  var f='data/mc'+ci+'.js?v='+V;
   _chunkP[ci]=loadScript(f).then(function(){
     LOADED[ci]=1;
     return true;
@@ -174,7 +176,7 @@ function prefetchIds(ids){
     while(running<MAX && next<todo.length){
       var ci=todo[next++]; running++;
       (function(idx){
-        loadScript('data/mc'+idx+'.js').then(function(){
+        loadScript('data/mc'+idx+'.js?v='+V).then(function(){
           if(window['MC_'+idx]) LOADED[idx]=1;
         }).catch(function(){ delete _prefetchIds[idx]; }).then(function(){
           running--; pump();
@@ -205,7 +207,7 @@ function prefetchRest(){
       if(LOADED[ci]){ finished++; continue; }
       running++;
       (function(idx){
-        loadScript('data/mc'+idx+'.js').then(function(){
+        loadScript('data/mc'+idx+'.js?v='+V).then(function(){
           if(window['MC_'+idx]) LOADED[idx]=1;
         }).catch(function(){}).then(function(){
           running--; finished++;
@@ -1669,7 +1671,7 @@ function ensureHB(){
   if(window.MHB) return Promise.resolve(window.MHB);
   if(_hbP) return _hbP;
   loading(true,'正在载入手册…');
-  _hbP=loadScript('hb.js').then(function(){
+  _hbP=loadScript('hb.js?v='+V).then(function(){
     loading(false);
     if(!window.MHB) throw new Error('hb');
     return window.MHB;
