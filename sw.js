@@ -1,4 +1,4 @@
-const BUILD = '2026-12-11-k';
+const BUILD = '2026-12-11-l';
 /* 只预缓存"应用外壳"+ 21KB 索引。详情分片按需加载后再缓存，
    首屏不抢带宽，进练习也只等当前题所在片 */
 const CORE = [
@@ -44,6 +44,20 @@ self.addEventListener('fetch', e=>{
     return;
   }
   const isCode = u.pathname.endsWith('.js') || u.pathname.endsWith('.html');
+  /* data/ 下的题库分片（mindex/mc*/magg 等）：内容型、极少变动，且都带 ?v= 版本参数，
+     版本一变 URL 就变、旧缓存自然失效。改缓存优先：命中即秒开，避免每次回源往返。 */
+  const isData = u.pathname.indexOf('/data/') >= 0;
+  if(isData){
+    e.respondWith(caches.match(req).then(function(hit){
+      if(hit) return hit;
+      return fetch(req).then(function(r){
+        if(r && r.ok){ var cp=r.clone(); caches.open(BUILD).then(function(c){ c.put(req,cp); }); }
+        return r;
+      });
+    }).catch(function(){ return fetch(req); }));
+    return;
+  }
+  /* 应用代码（app.js / index.html）保持网络优先，确保版本更新即时生效 */
   if(isCode){
     e.respondWith(fetch(req).then(r=>{
       if(r.ok){ const cp=r.clone(); caches.open(BUILD).then(c=>c.put(req,cp)); }
