@@ -2,13 +2,39 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="m-2026-12-06-i">
+<script>
+window.__CDN_BOOST=1;window.__CDN_BASE='https://fastly.jsdelivr.net/gh/leovchen/sz7s-fugh@main/';window.__IMG_BASE='https://gcore.jsdelivr.net/gh/leovchen/sz7s-fugh@main/';window.__VDATA='20261214n';
+window.cdnUrl=function(rel){
+  if(location.protocol==="https:" && window.__CDN_BASE && /^data\//.test(rel))
+    return window.__CDN_BASE+rel+(rel.indexOf("?")<0?"?v="+window.__VDATA:"");
+  return rel;
+};
+window.imgUrl=function(u){
+  if(!u)return u;
+  if(/^(https?:|data:)/.test(u))return u;
+  if(location.protocol==="https:" && window.__IMG_BASE)
+    return window.__IMG_BASE+u.replace(/^\/?/,"");
+  return u;
+};
+/* 图片 CDN 失败回退同源（捕获阶段，覆盖动态插入的 img / srcset） */
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t && t.tagName==="IMG" && t.src && t.src.indexOf("gcore.jsdelivr")>=0){
+    var raw=(t.getAttribute("src")||t.getAttribute("data-cdn-src")||"");
+    var m=raw.match(/(images\/[^?\s]+)/);
+    if(m){ t.removeAttribute("srcset"); t.src=m[1]; }
+  }
+},true);
+</script>
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+<meta name="build" content="m-2026-12-14-n">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>深圳七上生物 · 非选择题题库｜期末版</title>
-<link rel="preload" href="app.js?v=20261211l" as="script">
+<link rel="preload" href="app.js?v=20261214n" as="script">
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -1548,8 +1574,8 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
     <div class="cw">
       <img id="coverImg" alt="人教版（2024）《生物学》七年级上册封面"
         fetchpriority="high" decoding="async"
-        src="images/pep_cover_7a.webp"
-        srcset="images/pep_cover_7a.webp 248w, images/pep_cover_7a_2x.webp 496w"
+        src="https://gcore.jsdelivr.net/gh/leovchen/sz7s-fugh@main/images/pep_cover_7a.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='images/pep_cover_7a.webp'"
+        srcset="https://gcore.jsdelivr.net/gh/leovchen/sz7s-fugh@main/images/pep_cover_7a.webp 248w, https://gcore.jsdelivr.net/gh/leovchen/sz7s-fugh@main/images/pep_cover_7a_2x.webp 496w"
         sizes="(max-width:620px) 42px, 240px">
       <div class="cap"><b>人教版（2024）《生物学》七年级上册</b><span>2024 年秋新教材 · 全册 22 节</span></div>
     </div>
@@ -1892,13 +1918,13 @@ body,.mcard,.mstem,.mat .mtext,.sub .stx,.qans .qt,.mexp .eb,
 </div>
 
 <!-- 首屏只加载 11KB 聚合数据；题库分片与手册正文按需拉取 -->
-<script src="data/mmeta.js?v=20261211l"></script>
-<script src="data/mlesson.js?v=20261211l"></script>
-<script src="data/magg.js?v=20261211l"></script>
+<script>window.MMETA={"total":81,"subs":306,"papers":33,"points":45,"chunks":8,"chunkSize":12,"years":["2018-2019","2019-2020","2020-2021","2021-2022","2022-2023","2023-2024","2024-2025","2025-2026"],"stages":["期末"],"withImg":69,"withTable":17,"local":81,"extGroups":0,"extCities":0};</script>
+<script>window.MLESSON={"3":"学习使用显微镜","8":"动物体的结构层次","5":"动物细胞","12":"种子植物","10":"单细胞生物","4":"植物细胞","11":"藻类、苔藓植物和蕨类植物","9":"植物体的结构层次","6":"细胞的生活","7":"细胞通过分裂产生新细胞","17":"微生物的分布","19":"真菌","14":"鱼","21":"尝试对生物进行分类","18":"细菌","13":"无脊椎动物","16":"鸟和哺乳动物","2":"生物的特征","15":"两栖动物和爬行动物"};</script>
+<script>window.MAGG={"groups":81,"subs":306,"papers":33,"lessons":18,"local":81,"extGroups":0,"extCities":0,"withImg":69,"withTable":17,"ranks15":[{"name":"显微镜的结构与功能","count":6},{"name":"叶绿体","count":5},{"name":"染色体与DNA","count":4},{"name":"分类的依据","count":4},{"name":"细菌与人类的关系","count":4},{"name":"动植物细胞的异同","count":3},{"name":"制作人的口腔上皮细胞临时装片","count":3},{"name":"制作洋葱鳞片叶内表皮临时装片","count":3},{"name":"真菌的结构","count":3},{"name":"培养细菌和真菌的一般方法","count":3},{"name":"动物体的结构层次","count":2},{"name":"被子植物","count":2},{"name":"单细胞生物概念","count":2},{"name":"细胞核是控制中心","count":2},{"name":"细胞膜控制物质进出","count":2}],"hb":[{"no":1,"title":"读题技巧：先看问，再看图","lead":"生物非选择题一组通常 3—6 小问，材料往往是一张图或一段科普。审题顺序错了，就会把时间花在读图上而答偏方向。"},{"no":2,"title":"读图认结构：细胞图、显微镜图、分类图","lead":"七上非选择题绝大多数带图。图不是装饰，标号本身就是答案的索引。"},{"no":3,"title":"填空术语：写课本原词，不写口语","lead":"生物非选择题按点给分，术语不准就不得分。下面这些是七上最容易写错的口语化答案。"},{"no":4,"title":"实验探究题：变量、对照、重复、结论","lead":"探究题是深圳七上非选择题的必考题型，四步走能拿满基本分。"},{"no":5,"title":"识图答题：从标号到功能","lead":"识图题的答案几乎都能从图上「读」出来，关键是按固定顺序走。"},{"no":6,"title":"材料情境题：新闻、古诗、生活场景","lead":"深圳卷喜欢用本地素材起头：光明鸽、金龟橘、鲲鹏径、红树林、太空养鱼。情境很长，考点只有一个。"},{"no":7,"title":"八大题型答题模板","lead":"八种题型覆盖了深圳七上非选择题的绝大多数设问。每种都有固定思路——照着走就不会漏点。"},{"no":8,"title":"得分点精算","lead":"深圳七上非选择题一般每空 1 分，一组 4—6 分。写对几个点，取决于设问里有几个空、几个问。"},{"no":9,"title":"抢分技巧","lead":"考场上时间紧、材料难，这些技巧能帮你在不确定时尽量多拿分。属于应急手段，平时仍要扎实。"},{"no":10,"title":"高频考点","lead":"下面这些考点在本库非选择题里反复出现。考前最后一晚，看这一张表就够了。"}]};</script>
 <!-- 索引 22KB gz：与 app.js 并行下载，首页渲染不依赖它，
      但用户点列表/练习时通常已就绪，省掉一次往返 -->
-<script defer src="data/mindex.js?v=20261211l"></script>
-<script src="app.js?v=20261211l"></script>
+<script defer src="https://fastly.jsdelivr.net/gh/leovchen/sz7s-fugh@main/data/mindex.js?v=20261214n" onerror="this.onerror=null;this.src='data/mindex.js'"></script>
+<script src="app.js?v=20261214n"></script>
 
 <!-- 题库载入遮罩 -->
 <div class="loading" id="loading">

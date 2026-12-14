@@ -25,7 +25,7 @@ var ML=window.MLESSON||{lessonNames:{},unitNames:{},lessons:{},points:{},units:{
 var MG=window.MAGG||{};
 var LS='sz7h_mat', LSS='sz7h_mat_sess', LSR='sz7h_mat_res';
 /* 数据文件统一版本参数：避免 CDN / Service Worker 缓存住旧题库 */
-var V='20261211k';
+var V='20261214n';
 
 /* ===================== 2 数据懒加载 =====================
    两级加载，避免一次性下载 1.78MB：
@@ -39,7 +39,8 @@ var DATA_READY=false, _dataP=null;
    所以这里用 fetch + 间接 eval 并行拉取，代码里只有 window.MD_n=[...] 赋值，安全。 */
 function loadScript(src,tries){
   tries=tries||0;
-  var url=src+(tries?'?r='+tries:'');
+  var base=(tries===0 && window.cdnUrl)?window.cdnUrl(src):src;
+  var url=base+(tries?'?r='+tries:'');
   return fetch(url,{cache:'force-cache'}).then(function(r){
     if(!r.ok) throw new Error(r.status+' '+src);
     return r.text();
@@ -508,7 +509,9 @@ function cardHTML(q, opt){
 
   var srcLabel=esc((q.paper||'本题')+' 第'+(q.num||'')+'题');
   function tblHTML(t){
-    return String(t||'').replace(/<img(?![^>]*\balt\s*=)/gi,'<img alt="表格配图 · '+srcLabel+'"');
+    var s=String(t||'').replace(/<img(?![^>]*\balt\s*=)/gi,'<img alt="表格配图 · '+srcLabel+'"');
+    if(window.imgUrl) s=s.replace(/(\bsrc=")(images\/[^"]+)(")/g,function(_,a,u,b){return a+window.imgUrl(u)+b;});
+    return s;
   }
 
   var renderedTbl={}, renderedTblKeys=[];
@@ -521,7 +524,7 @@ function cardHTML(q, opt){
     if(hasText) h+='<div class="mtext">'+splitSrc(m.text)+'</div>';
     if(hasImg){
       h+='<div class="mimgs">'+m.imgs.map(function(u){
-        return '<img src="'+u+'" alt="材料'+(i+1)+'配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
+        return '<img src="'+(window.imgUrl?window.imgUrl(u):u)+'" alt="材料'+(i+1)+'配图 · '+srcLabel+'" loading="lazy" data-zoom="1">';
       }).join('')+'</div>';
     }
     if(hasTbl){

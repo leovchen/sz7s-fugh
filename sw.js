@@ -1,4 +1,4 @@
-const BUILD = '2026-12-11-l';
+const BUILD = 'm-2026-12-14-n';
 /* 只预缓存"应用外壳"+ 21KB 索引。详情分片按需加载后再缓存，
    首屏不抢带宽，进练习也只等当前题所在片 */
 const CORE = [
@@ -9,9 +9,7 @@ const CORE = [
 /* hb.js（手册正文 16KB）属"内容型"脚本：命中缓存直接用，不再每次回源。 */
 const CONTENT_SCRIPTS = [];
 self.addEventListener('install', e=>{
-  e.waitUntil(caches.open(BUILD)
-    .then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>0))))
-    .then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(BUILD).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate', e=>{
   e.waitUntil(caches.keys()
@@ -44,7 +42,7 @@ self.addEventListener('fetch', e=>{
     return;
   }
   const isCode = u.pathname.endsWith('.js') || u.pathname.endsWith('.html');
-  /* data/ 下的题库分片（mindex/mc*/magg 等）：内容型、极少变动，且都带 ?v= 版本参数，
+  /* data/ 下的题库分片（mindex 与各 mc 分片）：内容型、极少变动，且都带 ?v= 版本参数，
      版本一变 URL 就变、旧缓存自然失效。改缓存优先：命中即秒开，避免每次回源往返。 */
   const isData = u.pathname.indexOf('/data/') >= 0;
   if(isData){
